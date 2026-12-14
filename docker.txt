@@ -1,0 +1,60 @@
+sudo dnf remove podman-docker runc
+
+sudo wget -O /etc/yum.repos.d/docker-ce.repo https://mirrors.aliyun.com/docker-ce/linux/centos/docker-ce.repo
+
+
+111
+
+
+sudo tee /etc/yum.repos.d/almalinux9-temp.repo << 'EOF'
+[almalinux9-baseos]
+name=AlmaLinux 9 BaseOS (Temp)
+baseurl=https://mirrors.aliyun.com/almalinux/9/BaseOS/$basearch/os/
+enabled=1
+gpgcheck=0
+
+[almalinux9-appstream]
+name=AlmaLinux 9 AppStream (Temp)
+baseurl=https://mirrors.aliyun.com/almalinux/9/AppStream/$basearch/os/
+enabled=1
+gpgcheck=0
+EOF
+
+
+sudo dnf clean all
+sudo dnf makecache
+
+sudo dnf install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+
+
+sudo dnf install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+
+sudo systemctl daemon-reload
+sudo systemctl restart docker
+docker compose version
+docker logs -f gitlab
+docker ps 
+docker exec -it gitlab grep 'Password:' /etc/gitlab/initial_root_password
+
+sudo firewall-cmd --zone=public --add-port=80/tcp --permanent
+sudo firewall-cmd --zone=public --add-port=443/tcp --permanent
+sudo firewall-cmd --reload
+curl -I http://127.0.0.1
+docker ps
+docker logs gitlab --tail 50
+ss -tlnp | grep :80
+检查宿主机 80 端口的监听情况
+docker exec -it gitlab-runner gitlab-runner register
+
+
+sudo systemctl enable --now docker
+
+sudo docker run hello-world
+
+
+git clone https://github.com/zabbix/zabbix-docker.git
+cd zabbix-docker
+
+docker compose -f docker-compose.yaml up -d
+
+
